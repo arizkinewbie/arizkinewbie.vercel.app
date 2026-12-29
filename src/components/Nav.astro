@@ -4,7 +4,7 @@
  * Sticky di atas hero, onlight=true untuk halaman dalam.
  */
 import Icon from "./Icon.astro";
-import { useTranslations, type Lang } from "../i18n/ui";
+import { useTranslations, type Lang, lp, bare as bareOf } from "../i18n/ui";
 
 interface Props {
   lang: Lang;
@@ -16,32 +16,57 @@ const { lang, currentPath, onlight = false } = Astro.props;
 const t = useTranslations(lang);
 
 // Path tanpa prefix bahasa, untuk ditukar ke bahasa lain
-const bare = currentPath.replace(/^\/(id|en)/, "") || "/";
+const bare = bareOf(currentPath);
 const otherLang: Lang = lang === "id" ? "en" : "id";
-const otherHref = `/${otherLang}${bare === "/" ? "/" : bare}`;
+const otherHref = lp(otherLang, bare);
 
 const links = [
-  { href: `/${lang}/panggung/`, label: t("nav.panggung"), active: currentPath.includes("/panggung") },
-  { href: `/${lang}/pemikiran/`, label: t("nav.pemikiran"), active: currentPath.includes("/pemikiran") },
-  { href: `/${lang}/karya/`, label: t("nav.karya"), active: currentPath.includes("/karya") },
-  { href: `/${lang}/tentang/`, label: t("nav.tentang"), active: currentPath.includes("/tentang") },
-  { href: `/${lang}/kontak/`, label: t("nav.kontak"), active: currentPath.includes("/kontak") },
+  { href: lp(lang, "/panggung/"), label: t("nav.panggung"), active: currentPath.includes("/panggung"), mobilePrimary: true },
+  { href: lp(lang, "/pemikiran/"), label: t("nav.pemikiran"), active: currentPath.includes("/pemikiran"), mobilePrimary: false },
+  { href: lp(lang, "/karya/"), label: t("nav.karya"), active: currentPath.includes("/karya"), mobilePrimary: true },
+  { href: lp(lang, "/berita/"), label: t("nav.berita"), active: currentPath.includes("/berita"), mobilePrimary: true },
+  { href: lp(lang, "/tentang/"), label: t("nav.tentang"), active: currentPath.includes("/tentang"), mobilePrimary: false },
+  { href: lp(lang, "/kontak/"), label: t("nav.kontak"), active: currentPath.includes("/kontak"), mobilePrimary: true },
 ];
+const overflowLinks = links.filter((l) => !l.mobilePrimary);
+const overflowActive = overflowLinks.some((l) => l.active);
 ---
 
 <div class:list={["bar", { "bar--onlight": onlight }]}>
-  <a class="bar__brand" href={`/${lang}/`}>
+  <a class="bar__brand" href={lp(lang, "/")}>
     <span class="brand-long">{t("site.title")}</span>
     <span class="brand-short">Arizki P.R</span>
   </a>
 
   <nav class="nav-main" id="menu-utama" aria-label={lang === "id" ? "Utama" : "Main"}>
     {links.map((l) => (
-      <a href={l.href} class:list={[{ "nav-link--active": l.active }]} aria-current={l.active ? "page" : undefined}>
+      <a
+        href={l.href}
+        class:list={[{ "nav-link--active": l.active, "nav-link--overflow": !l.mobilePrimary }]}
+        aria-current={l.active ? "page" : undefined}
+      >
         {l.label}
       </a>
     ))}
+    <button
+      type="button"
+      class:list={["nav-more-btn", { "nav-link--active": overflowActive }]}
+      data-more-toggle
+      aria-expanded="false"
+      aria-controls="menu-lainnya"
+      aria-label={lang === "id" ? "Menu lainnya" : "More pages"}
+    >
+      •••
+    </button>
   </nav>
+
+  <div class="nav-more-popover" id="menu-lainnya" role="menu" aria-hidden="true">
+    {overflowLinks.map((l) => (
+      <a href={l.href} role="menuitem" class:list={[{ "nav-link--active": l.active }]} aria-current={l.active ? "page" : undefined}>
+        {l.label}
+      </a>
+    ))}
+  </div>
 
   <div class="bar__actions">
     <div class="lang" role="group" aria-label={t("lang.switch")}>
@@ -64,71 +89,13 @@ const links = [
 
 <style>
   .nav-link--active {
-    color: var(--color-lilac) !important;
-    text-decoration: underline;
-    text-underline-offset: 0.35em;
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.16);
+    text-decoration: none;
+    opacity: 1 !important;
   }
   .bar--onlight .nav-link--active {
-    color: var(--color-violet) !important;
+    color: #ffffff !important;
+    background: var(--color-ink);
   }
 </style>
-
-<script>
-  // Mobile menu drawer toggle — robust, idempotent, and accessible
-  (() => {
-    if ((window as any).__navInitialized) return;
-    (window as any).__navInitialized = true;
-
-    document.addEventListener("click", (e) => {
-      const target = e.target as HTMLElement | null;
-      const btn = target?.closest<HTMLElement>("[data-menu-toggle]");
-
-      if (btn) {
-        e.stopPropagation();
-        const nav = document.getElementById(btn.getAttribute("aria-controls") ?? "");
-        if (!nav) return;
-        const willOpen = btn.getAttribute("aria-expanded") !== "true";
-        btn.setAttribute("aria-expanded", String(willOpen));
-        nav.classList.toggle("open", willOpen);
-        nav.inert = !willOpen;
-        return;
-      }
-
-      // Klik di luar menu untuk menutup
-      const openNav = document.querySelector<HTMLElement>(".nav-main.open");
-      if (openNav && !target?.closest(".nav-main") && !target?.closest("[data-menu-toggle]")) {
-        const toggleBtn = document.querySelector<HTMLElement>("[data-menu-toggle]");
-        if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "false");
-        openNav.classList.remove("open");
-        openNav.inert = true;
-      }
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        const openNav = document.querySelector<HTMLElement>(".nav-main.open");
-        const btn = document.querySelector<HTMLElement>("[data-menu-toggle]");
-        if (openNav && openNav.classList.contains("open")) {
-          if (btn) {
-            btn.setAttribute("aria-expanded", "false");
-            btn.focus();
-          }
-          openNav.classList.remove("open");
-          openNav.inert = true;
-        }
-      }
-    });
-
-    window.matchMedia("(min-width:1024px)").addEventListener("change", (e) => {
-      if (e.matches) {
-        const openNav = document.querySelector<HTMLElement>(".nav-main.open");
-        const btn = document.querySelector<HTMLElement>("[data-menu-toggle]");
-        if (btn) btn.setAttribute("aria-expanded", "false");
-        if (openNav) {
-          openNav.classList.remove("open");
-          openNav.inert = false;
-        }
-      }
-    });
-  })();
-</script>

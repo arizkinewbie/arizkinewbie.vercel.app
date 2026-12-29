@@ -4,7 +4,7 @@
  */
 import "../styles/global.css";
 import { site } from "../data/site";
-import { defaultLang, type Lang } from "../i18n/ui";
+import { defaultLang, type Lang, lp, bare as bareOf } from "../i18n/ui";
 
 interface Props {
   lang: Lang;
@@ -12,16 +12,17 @@ interface Props {
   description: string;
   /** path tanpa domain, mis. /id/ */
   path: string;
+  noindex?: boolean;
 }
 
-const { lang, title, description, path } = Astro.props;
+const { lang, title, description, path, noindex = false } = Astro.props;
 const canonical = new URL(path, site.url).href;
 
 // hreflang: pasangan id <-> en untuk path yang setara
-const bare = path.replace(/^\/(id|en)/, "") || "/";
+const bare = bareOf(path);
 const altPaths: Record<string, string> = {
-  id: `/id${bare === "/" ? "/" : bare}`,
-  en: `/en${bare === "/" ? "/" : bare}`,
+  id: lp("id", bare),
+  en: lp("en", bare),
 };
 
 const ogImage = new URL("/og.jpg", site.url).href;
@@ -34,15 +35,20 @@ const ogImage = new URL("/og.jpg", site.url).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? (
+      <meta name="robots" content="noindex, follow" />
+    ) : (
+      <>
+        <link rel="canonical" href={canonical} />
+        <!-- hreflang: pasangan bahasa + x-default -->
+        {Object.entries(altPaths).map(([l, p]) => (
+          <link rel="alternate" hreflang={l} href={new URL(p, site.url).href} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={new URL(altPaths[defaultLang], site.url).href} />
+      </>
+    )}
     <meta name="theme-color" content="#0b1526" />
     <meta name="generator" content={Astro.generator} />
-
-    <!-- hreflang: pasangan bahasa + x-default -->
-    {Object.entries(altPaths).map(([l, p]) => (
-      <link rel="alternate" hreflang={l} href={new URL(p, site.url).href} />
-    ))}
-    <link rel="alternate" hreflang="x-default" href={new URL(altPaths[defaultLang], site.url).href} />
 
     <!-- Open Graph -->
     <meta property="og:type" content="profile" />
@@ -51,6 +57,9 @@ const ogImage = new URL("/og.jpg", site.url).href;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={lang === "id" ? "Arizki Putra Rahman — Tata Kelola AI & Kebijakan Teknologi" : "Arizki Putra Rahman — AI Governance & Technology Policy"} />
     <meta property="og:locale" content={lang === "id" ? "id_ID" : "en_US"} />
     <meta property="og:locale:alternate" content={lang === "id" ? "en_US" : "id_ID"} />
     <meta name="twitter:card" content="summary_large_image" />
@@ -67,6 +76,7 @@ const ogImage = new URL("/og.jpg", site.url).href;
       crossorigin
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="stylesheet" href="/css/tech-scroll.css" />
 
@@ -75,12 +85,22 @@ const ogImage = new URL("/og.jpg", site.url).href;
       "@context": "https://schema.org",
       "@type": "Person",
       name: "Arizki Putra Rahman",
+      alternateName: "arizkinewbie",
+      birthDate: "2002-09-18",
       url: canonical,
       image: ogImage,
-      jobTitle: "CEO Nbie Solutions · CTO SymptoMed",
+      email: [site.emailAlt, site.email],
+      jobTitle: "Founder & CEO Nbie Solutions · CTO & Co-Founder SymptoMed · COO Youth on Policy",
+      alumniOf: [
+        { "@type": "CollegeOrUniversity", name: "Universitas Esa Unggul" },
+        { "@type": "EducationalOrganization", name: "Google Bangkit Academy" },
+      ],
       worksFor: [
         { "@type": "Organization", name: "Nbie Solutions", url: site.nbies },
         { "@type": "Organization", name: "SymptoMed", url: site.symptomed },
+        { "@type": "Organization", name: "Newbie Coding" },
+        { "@type": "Organization", name: "Youth on Policy" },
+        { "@type": "Organization", name: "Nextagepower" },
       ],
       address: {
         "@type": "PostalAddress",
@@ -100,6 +120,7 @@ const ogImage = new URL("/og.jpg", site.url).href;
   <body>
     <a class="skip-link" href="#isi">{lang === "id" ? "Langsung ke isi" : "Skip to content"}</a>
     <slot />
-    <script defer src="/js/tech-scroll.js"></script>
+    <script defer src="/js/site-ui.js?v=1"></script>
+    <script defer src="/js/tech-scroll.js?v=2"></script>
   </body>
 </html>

@@ -100,7 +100,7 @@ const { lang, currentPath, kicker, title, subtitle, ctaText, ctaHref } = Astro.p
   }
 
   .page-hero__title {
-    font-size: clamp(34px, 4.5vw, 56px);
+    font-size: clamp(28px, calc(28px + 28 * ((100vw - 360px) / 1080)), 56px);
     line-height: 1.05;
     letter-spacing: -0.02em;
   }
