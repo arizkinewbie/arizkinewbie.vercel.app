@@ -19,7 +19,11 @@ cp -r dist/* "$TARGET_DIR/"
 chown -R www:www "$TARGET_DIR"
 
 echo "==> Switching current symlink..."
+if [ -d "${WEB_ROOT}/current" ] && [ ! -L "${WEB_ROOT}/current" ]; then
+  mv "${WEB_ROOT}/current" "${WEB_ROOT}/current_old_${RELEASE_ID}"
+fi
 ln -sfn "$TARGET_DIR" "${WEB_ROOT}/current"
+chown -h www:www "${WEB_ROOT}/current"
 
 echo "==> Cleaning old releases (keeping last 3)..."
 cd "${WEB_ROOT}/releases"
