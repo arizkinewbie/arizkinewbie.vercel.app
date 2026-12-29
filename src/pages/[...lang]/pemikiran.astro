@@ -1,4 +1,5 @@
 ---
+import { lp } from "../../i18n/ui";
 /**
  * Halaman Pemikiran & Policy Briefs.
  * Kajian regulasi, policy brief, dan analisis tata kelola teknologi.
@@ -11,11 +12,11 @@ import type { Lang } from "../../i18n/ui";
 import { waLink } from "../../data/site";
 
 export function getStaticPaths() {
-  return [{ params: { lang: "id" } }, { params: { lang: "en" } }];
+  return [{ params: { lang: undefined } }, { params: { lang: "en" } }];
 }
 
-const { lang } = Astro.params as { lang: Lang };
-const currentPath = `/${lang}/pemikiran/`;
+const lang: Lang = (Astro.params.lang as Lang | undefined) ?? "id";
+const currentPath = lp(lang, "/pemikiran/");
 
 const title =
   lang === "id"
@@ -141,7 +142,7 @@ const articles = [
         <!-- Briefs List -->
         <div class="grid gap-6 lg:grid-cols-2" id="briefs-grid">
           {articles.map((art) => (
-            <article class="brief-card" data-category={art.category}>
+            <article class="brief-card" id={art.category} data-category={art.category}>
               <div class="flex items-center justify-between">
                 <span class="brief-category">{art.catLabel[lang]}</span>
                 <span class="brief-status">{art.status[lang]}</span>
@@ -300,24 +301,3 @@ const articles = [
     color: var(--color-lilac);
   }
 </style>
-
-<script>
-  const filterBtns = document.querySelectorAll<HTMLButtonElement>(".filter-btn");
-  const cards = document.querySelectorAll<HTMLElement>(".brief-card");
-
-  filterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      filterBtns.forEach((b) => b.classList.remove("filter-btn--active"));
-      btn.classList.add("filter-btn--active");
-
-      const filter = btn.getAttribute("data-filter") ?? "all";
-      cards.forEach((card) => {
-        if (filter === "all" || card.getAttribute("data-category") === filter) {
-          card.style.display = "flex";
-        } else {
-          card.style.display = "none";
-        }
-      });
-    });
-  });
-</script>

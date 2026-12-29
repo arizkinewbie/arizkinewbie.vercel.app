@@ -1,6 +1,6 @@
 ---
 /** Section Pemikiran — grid policy brief. */
-import { useTranslations, type Lang } from "../i18n/ui";
+import { useTranslations, type Lang , lp } from "../i18n/ui";
 import { briefs } from "../data/content";
 
 interface Props {
@@ -17,28 +17,48 @@ const t = useTranslations(lang);
         <h2 class="disp type-2">{t("pemikiran.h2")}</h2>
         <p class="max-w-prose" style="color:var(--color-mute);font-size:16px">{t("pemikiran.sub")}</p>
       </div>
-      <a class="pill pill--onlight" href={`/${lang}/pemikiran/`}>{lang === "id" ? "Semua Policy Briefs →" : "All Policy Briefs →"}</a>
+      <a class="pill pill--onlight" href={lp(lang, "/pemikiran/")}>{lang === "id" ? "Semua Policy Briefs →" : "All Policy Briefs →"}</a>
     </div>
 
     <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {briefs.map((b) => (
-        <article class="card">
+        <a class="card brief-home-card" href={lp(lang, `/pemikiran/#${b.id}`)}>
           <span class="card__ico" aria-hidden="true">{b.ico}</span>
           <h3 style="font-weight:700;font-size:17px;line-height:1.35">{b.t[lang]}</h3>
           <p style="font-size:14px;color:var(--color-mute);line-height:1.5">{b.p[lang]}</p>
-          <span class="badge">{b.status[lang]}</span>
-        </article>
+          <div class="brief-home-foot">
+            <span class="badge">{b.status[lang]}</span>
+            <span class="brief-read">{lang === "id" ? "Baca →" : "Read →"}</span>
+          </div>
+        </a>
       ))}
     </div>
   </div>
 </section>
 
 <style>
-  .badge {
+  .brief-home-card {
+    text-decoration: none;
+    color: inherit;
+  }
+  .brief-home-foot {
     margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 6px;
+  }
+  .badge {
     font-size: 12px;
     font-weight: 700;
     color: var(--color-violet);
     letter-spacing: 0.05em;
+  }
+  .brief-read {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-ink);
+    white-space: nowrap;
   }
 </style>

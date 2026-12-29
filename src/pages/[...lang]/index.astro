@@ -11,21 +11,23 @@ import Pemikiran from "../../components/Pemikiran.astro";
 import Karya from "../../components/Karya.astro";
 import Kontak from "../../components/Kontak.astro";
 import Footer from "../../components/Footer.astro";
-import { useTranslations, type Lang } from "../../i18n/ui";
+import { type Lang, lp } from "../../i18n/ui";
 
 export function getStaticPaths() {
-  return [{ params: { lang: "id" } }, { params: { lang: "en" } }];
+  return [{ params: { lang: undefined } }, { params: { lang: "en" } }];
 }
 
-const { lang } = Astro.params as { lang: Lang };
-const t = useTranslations(lang);
-const currentPath = `/${lang}/`;
+const lang: Lang = (Astro.params.lang as Lang | undefined) ?? "id";
+const currentPath = lp(lang, "/");
 
 const title =
   lang === "id"
-    ? "Arizki Putra Rahman | Full-Stack & AI Engineer, Founder, Aktivis Kebijakan"
-    : "Arizki Putra Rahman | Full-Stack & AI Engineer, Founder, Policy Activist";
-const description = t("hero.sub");
+    ? "Arizki Putra Rahman | AI Engineer, Founder & Kebijakan"
+    : "Arizki Putra Rahman | AI Engineer, Founder & Tech Policy";
+const description =
+  lang === "id"
+    ? "Arizki Putra Rahman (@arizkinewbie): Full-Stack & AI Engineer, CEO Nbie Solutions, CTO SymptoMed, dan aktivis kebijakan teknologi dari Muratara."
+    : "Arizki Putra Rahman (@arizkinewbie): Full-Stack & AI Engineer, CEO of Nbie Solutions, CTO of SymptoMed, and tech policy advocate from Muratara.";
 ---
 
 <Base lang={lang} title={title} description={description} path={currentPath}>

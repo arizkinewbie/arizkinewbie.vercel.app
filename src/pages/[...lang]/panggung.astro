@@ -1,4 +1,5 @@
 ---
+import { lp } from "../../i18n/ui";
 /**
  * Halaman Panggung & Forum Nasional.
  * Dokumentasi speaking engagement, keynote forum regulasi, dan arsip paparan.
@@ -12,11 +13,11 @@ import { talks, pressReleases } from "../../data/content";
 import { waLink } from "../../data/site";
 
 export function getStaticPaths() {
-  return [{ params: { lang: "id" } }, { params: { lang: "en" } }];
+  return [{ params: { lang: undefined } }, { params: { lang: "en" } }];
 }
 
-const { lang } = Astro.params as { lang: Lang };
-const currentPath = `/${lang}/panggung/`;
+const lang: Lang = (Astro.params.lang as Lang | undefined) ?? "id";
+const currentPath = lp(lang, "/panggung/");
 
 const title =
   lang === "id"
@@ -90,15 +91,15 @@ const topics = [
         <div class="grid gap-8 lg:grid-cols-12 items-center">
           <div class="lg:col-span-7 flex flex-col gap-4">
             <span class="forum-meta">DPN PERMAHI · Jakarta · 2026</span>
-            <h2 class="disp type-2">National Law Forum 2026: Kedaulatan Digital &amp; Tata Kelola AI di Indonesia</h2>
+            <h2 class="disp type-2">{lang === "id" ? "National Law Forum 2026: Kedaulatan Digital & Tata Kelola AI di Indonesia" : "National Law Forum 2026: Digital Sovereignty & AI Governance in Indonesia"}</h2>
             <p style="color:var(--color-mute);font-size:16px;line-height:1.6">
               {lang === "id"
-                ? "Tampil sebagai narasumber utama bersama Wakil Menteri Komunikasi dan Digital (Komdigi) Nezar Patria dan pakar hukum telematika Dr. Edmon Makarim. Membahas mitigasi risiko implementasi Perpres Tata Kelola AI, akuntabilitas algoritma generatif, dan kepatuhan UU Pelindungan Data Pribadi."
-                : "Featured as a keynote speaker alongside Deputy Minister of Communications and Digital (Komdigi) Nezar Patria and cyber law authority Dr. Edmon Makarim. Discussing risk mitigation in AI Presidential Regulations, generative algorithmic accountability, and national data privacy enforcement."}
+                ? "Tampil sebagai narasumber utama bersama Wakil Menteri Komunikasi dan Digital (Komdigi) Nezar Patria dan pakar hukum telematika Dr. Edmon Makarim. Membahas mitigasi risiko implementasi Perpres Tata Kelola AI, kedaulatan digital, dan kepatuhan UU Pelindungan Data Pribadi — dengan kutipan yang kerap dikutip media: \"Kode komputasi tanpa payung hukum adalah kekacauan, sedangkan hukum tanpa pemahaman teknis adalah usang.\""
+                : "Featured as a keynote speaker alongside Deputy Minister of Communications and Digital (Komdigi) Nezar Patria and cyber law authority Dr. Edmon Makarim. Discussing AI Presidential Regulation risk mitigation, digital sovereignty, and PDP Law compliance — noting: \"Computational code without legal guardrails is chaos, while law without technical understanding is obsolete.\""}
             </p>
             <div class="forum-speakers">
-              <span class="speaker-pill">Nezar Patria (Wamen Komdigi)</span>
-              <span class="speaker-pill">Dr. Edmon Makarim (Pakar Hukum Siber)</span>
+              <span class="speaker-pill">{lang === "id" ? "Nezar Patria (Wamen Komdigi)" : "Nezar Patria (Deputy Minister of Komdigi)"}</span>
+              <span class="speaker-pill">{lang === "id" ? "Dr. Edmon Makarim (Pakar Hukum Siber)" : "Dr. Edmon Makarim (Cyber Law Expert)"}</span>
               <span class="speaker-pill speaker-pill--highlight">Arizki Putra Rahman (CEO Nbie Solutions)</span>
             </div>
             <div class="flex gap-4 items-center" style="margin-top:8px">
@@ -117,12 +118,12 @@ const topics = [
             <div class="forum-stat-card">
               <span class="stat-num">3</span>
               <span class="stat-lbl">{lang === "id" ? "Pilar Pembahasan" : "Core Discussion Pillars"}</span>
-              <p style="font-size:14px;color:var(--color-mute)">Perpres AI, Sandbox Regulasi, dan Kedaulatan Data tanpa proteksionisme berlebihan.</p>
+              <p style="font-size:14px;color:var(--color-mute)">{lang === "id" ? "Perpres AI, Sandbox Regulasi, dan Kedaulatan Data tanpa proteksionisme berlebihan." : "AI Presidential Regulation, Regulatory Sandbox, and Data Sovereignty without excessive protectionism."}</p>
             </div>
             <div class="forum-stat-card">
               <span class="stat-num">100+</span>
               <span class="stat-lbl">{lang === "id" ? "Delegasi & Tokoh Hukum" : "Delegates & Legal Figures"}</span>
-              <p style="font-size:14px;color:var(--color-mute)">Dihadiri praktisi hukum, pimpinan asosiasi advokat, dan akademisi nasional.</p>
+              <p style="font-size:14px;color:var(--color-mute)">{lang === "id" ? "Dihadiri praktisi hukum, pimpinan asosiasi advokat, dan akademisi nasional." : "Attended by legal practitioners, bar association leaders, and national academics."}</p>
             </div>
           </div>
         </div>
@@ -192,19 +193,30 @@ const topics = [
     <!-- Arsip Liputan Media & Berita Terverifikasi -->
     <section class="pad py-section" style="background:var(--color-mist)">
       <div class="flex flex-col gap-8">
-        <div class="flex flex-col gap-3 max-w-prose">
-          <p class="kicker">{lang === "id" ? "ARSIP BERITA & MEDIA KREDIBEL" : "VERIFIED PRESS & MEDIA ARCHIVE"}</p>
-          <h2 class="disp type-2">{lang === "id" ? "Jejak Rekam di Media Nasional" : "Media Coverage & Citations"}</h2>
-          <p style="color:var(--color-mute);font-size:16px">
-            {lang === "id"
-              ? "Dokumentasi peliputan resmi atas kiprah teknologi, inovasi robotika, kepemimpinan kampus, dan advokasi publik di berbagai media kredibel."
-              : "Public records and press documentation covering robotics engineering, campus leadership, and civil advocacy in established publications."}
-          </p>
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="flex flex-col gap-3 max-w-prose">
+            <p class="kicker">{lang === "id" ? "SOROTAN LIPUTAN MEDIA" : "FEATURED PRESS COVERAGE"}</p>
+            <h2 class="disp type-2">{lang === "id" ? "Jejak Rekam di Media Nasional" : "Media Coverage & Citations"}</h2>
+            <p style="color:var(--color-mute);font-size:16px">
+              {lang === "id"
+                ? "Cuplikan peliputan pilihan. Arsip lengkap seluruh berita tersedia di halaman Berita."
+                : "Selected press highlights. The complete verified news archive is available on the News page."}
+            </p>
+          </div>
+          <a class="pill pill--dark" href={lp(lang, "/berita/")}>
+            <span class="dot"><Icon name="arrow-right" /></span>
+            {lang === "id" ? `Lihat Semua Berita (${pressReleases.length})` : `View All News (${pressReleases.length})`}
+          </a>
         </div>
 
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {pressReleases.map((p) => (
+          {pressReleases.slice(0, 3).map((p) => (
             <a class="card press-card" href={p.url} target="_blank" rel="noopener">
+              {p.image && (
+                <div class="press-thumb">
+                  <img src={p.image} alt={p.title[lang]} loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+                </div>
+              )}
               <div class="flex items-center justify-between">
                 <span class="press-badge">{p.badge}</span>
                 <span class="press-year">{p.year}</span>
@@ -237,7 +249,7 @@ const topics = [
             <span class="dot"><Icon name="arrow-right" /></span>
             {lang === "id" ? "Minta Media Kit via WhatsApp" : "Request Media Kit via WhatsApp"}
           </a>
-          <a class="pill pill--ghost" href={`/${lang}/kontak/`}>
+          <a class="pill pill--ghost" href={lp(lang, "/kontak/")}>
             {lang === "id" ? "Hubungi Langsung →" : "Direct Contact →"}
           </a>
         </div>
@@ -351,6 +363,23 @@ const topics = [
   .press-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 16px 32px -10px rgba(11, 21, 38, 0.12);
+  }
+  .press-thumb {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 12px;
+    margin-bottom: 4px;
+    background: rgba(8, 17, 31, 0.04);
+  }
+  .press-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+  .press-card:hover .press-thumb img {
+    transform: scale(1.03);
   }
   .press-badge {
     font-size: 11px;

@@ -1,7 +1,7 @@
 ---
 /** Section Kontak — tiga CTA WhatsApp terisi otomatis + kontak langsung. */
 import Icon from "./Icon.astro";
-import { useTranslations, type Lang } from "../i18n/ui";
+import { useTranslations, type Lang , lp } from "../i18n/ui";
 import { site, waIntent, waLink, type WaIntent } from "../data/site";
 
 interface Props {
@@ -38,7 +38,11 @@ const intents: WaIntent[] = ["speak", "brief", "work"];
         </div>
         <div class="contact-row">
           <span class="contact-lbl">Email</span>
-          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <div class="flex flex-wrap gap-x-2 gap-y-1">
+            <a href={`mailto:${site.emailAlt}`}>{site.emailAlt}</a>
+            <span style="color:var(--color-fog)">·</span>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </div>
         </div>
         <div class="contact-row">
           <span class="contact-lbl">LinkedIn</span>
@@ -47,7 +51,7 @@ const intents: WaIntent[] = ["speak", "brief", "work"];
       </div>
       <p class="note">{t("kontak.mediakit")}</p>
       <div style="margin-top:8px">
-        <a class="pill" href={`/${lang}/kontak/`}>
+        <a class="pill" href={lp(lang, "/kontak/")}>
           <span class="dot"><Icon name="arrow-right" /></span>
           {lang === "id" ? "Pembuat Pesan WhatsApp Interaktif →" : "Interactive Message Builder →"}
         </a>

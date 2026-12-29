@@ -1,6 +1,6 @@
 ---
 /** Section Karya — Nbie Solutions & SymptoMed. */
-import { useTranslations, type Lang } from "../i18n/ui";
+import { useTranslations, type Lang , lp } from "../i18n/ui";
 import { works } from "../data/content";
 
 interface Props {
@@ -16,7 +16,7 @@ const t = useTranslations(lang);
       <h2 class="disp type-2">{t("karya.h2")}</h2>
       <p style="color:var(--color-mute);font-size:16px">{t("karya.sub")}</p>
       <div style="margin-top:8px">
-        <a class="pill pill--onlight" href={`/${lang}/karya/`}>
+        <a class="pill pill--onlight" href={lp(lang, "/karya/")}>
           {lang === "id" ? "Detail Produk & Arsitektur →" : "Ventures & Architecture →"}
         </a>
       </div>

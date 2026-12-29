@@ -1,7 +1,7 @@
 ---
 /** Section Panggung — daftar forum & rekam jejak. */
 import Icon from "./Icon.astro";
-import { useTranslations, type Lang } from "../i18n/ui";
+import { useTranslations, type Lang , lp } from "../i18n/ui";
 import { talks } from "../data/content";
 import { waLink } from "../data/site";
 
@@ -39,7 +39,7 @@ const speaking = [...talks].sort((a, b) => Number(b.yr.id.slice(0, 4)) - Number(
         ))}
       </div>
       <div style="margin-top:20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
-        <a class="pill pill--ghost" href={`/${lang}/panggung/`}>
+        <a class="pill pill--ghost" href={lp(lang, "/panggung/")}>
           {lang === "id" ? "Buka Arsip Panggung Lengkap →" : "View Full Speaking Archive →"}
         </a>
       </div>

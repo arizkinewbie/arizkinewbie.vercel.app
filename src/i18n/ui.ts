@@ -13,6 +13,7 @@ export const ui = {
     "nav.panggung": "Panggung",
     "nav.pemikiran": "Pemikiran",
     "nav.karya": "Karya",
+    "nav.berita": "Berita",
     "nav.tentang": "Tentang",
     "nav.kontak": "Kontak",
     "skip": "Langsung ke isi",
@@ -28,7 +29,7 @@ export const ui = {
     "about.h2a": "Teknologi Terapan,",
     "about.h2b": "Advokasi Tanpa Kompromi.",
     "about.p1":
-      "Saya lahir di Desa Remban (Muratara), belajar merakit robot otonom di laboratorium, memimpin ribuan mahasiswa sebagai Ketua BEM Esa Unggul, hingga mendirikan Nbie Solutions dan SymptoMed Healthtech. Saya bukan akademisi yang hanya bicara konsep di menara gading — saya menulis kode, membangun infrastruktur server, dan turun ke lapangan membela hak akses publik warga.",
+      "Saya lahir di Desa Remban (Muratara), merakit robot otonom di laboratorium, memimpin mahasiswa sebagai Ketua BEM Esa Unggul, lulus Bangkit Academy (Distinction, 500 dari 4.000), hingga bertugas sebagai Tenaga Ahli Tata Kelola TI Kemendagri RI (2024–2025) sebelum fokus memimpin Nbie Solutions dan SymptoMed (Google Play).",
     "about.p2":
       "Ketika saya berbicara tentang tata kelola AI dan UU PDP di National Law Forum bersama pimpinan kementerian, suara saya berangkat dari meja kerja: memastikan regulasi teknologi melindungi masyarakat tanpa mematikan ruang gerak inovator lokal dan pelaku usaha kecil.",
     "about.cta1": "Lihat rekam jejak",
@@ -56,6 +57,7 @@ export const ui = {
     "nav.panggung": "Speaking",
     "nav.pemikiran": "Writing",
     "nav.karya": "Work",
+    "nav.berita": "News",
     "nav.tentang": "About",
     "nav.kontak": "Contact",
     "skip": "Skip to content",
@@ -71,7 +73,7 @@ export const ui = {
     "about.h2a": "Applied Engineering,",
     "about.h2b": "Uncompromising Advocacy.",
     "about.p1":
-      "Born in Remban Village (Muratara), I engineered autonomous robots in university labs, governed as student union president at Esa Unggul, and founded Nbie Solutions alongside SymptoMed Healthtech. I am not an ivory-tower theorist — I deploy production code, maintain resilient server infrastructure, and advocate for public rights on the ground.",
+      "Born in Remban Village (Muratara), I built autonomous robots in university labs, served as Student Body President at Esa Unggul, graduated with Distinction from Google Bangkit Academy (500 of 4,000), and served as an IT Governance Expert at Indonesia's Ministry of Home Affairs (2024–2025) before leading Nbie Solutions and SymptoMed (Google Play).",
     "about.p2":
       "When I deliberate on AI governance and national privacy laws alongside government ministers, my arguments are anchored in technical reality: ensuring technological frameworks protect sovereignty without strangling regional innovators and grassroots developers.",
     "about.cta1": "See track record",
@@ -102,4 +104,14 @@ export function useTranslations(lang: Lang) {
   return function t(key: UIKey): string {
     return (ui[lang] as Record<string, string>)[key] ?? (ui[defaultLang] as Record<string, string>)[key];
   };
+}
+
+/** Path lokal: bahasa default (id) tanpa prefix, bahasa lain diawali /<lang>. */
+export function lp(lang: Lang, path = "/"): string {
+  const p = path.startsWith("/") ? path : `/${path}`;
+  return lang === defaultLang ? p : `/${lang}${p}`;
+}
+/** Buang prefix bahasa non-default dari path. */
+export function bare(path: string): string {
+  return path.replace(/^\/en(?=\/|$)/, "") || "/";
 }

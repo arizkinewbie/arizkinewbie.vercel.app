@@ -9,9 +9,7 @@ export default defineConfig({
   site: process.env.SITE_URL || "https://arizkinewbie.com",
   integrations: [
     sitemap({
-      // Halaman / hanya meta-refresh 301 ke /id/ — jangan masuk sitemap (duplikat di mata Google).
-      filter: (page) => new URL(page).pathname !== "/",
-      i18n: {
+            i18n: {
         defaultLocale: "id",
         locales: { id: "id", en: "en" },
       },
@@ -27,7 +25,7 @@ export default defineConfig({
   i18n: {
     defaultLocale: "id",
     locales: ["id", "en"],
-    routing: { prefixDefaultLocale: true },
+    routing: { prefixDefaultLocale: false },
   },
   build: { inlineStylesheets: "auto" },
 });

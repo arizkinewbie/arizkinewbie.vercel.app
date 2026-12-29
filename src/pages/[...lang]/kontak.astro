@@ -1,4 +1,5 @@
 ---
+import { lp } from "../../i18n/ui";
 /**
  * Halaman Kontak Interaktif.
  * Dilengkapi Interactive WhatsApp Message Builder (seperti David Alfa Sunarna),
@@ -12,11 +13,11 @@ import type { Lang } from "../../i18n/ui";
 import { site } from "../../data/site";
 
 export function getStaticPaths() {
-  return [{ params: { lang: "id" } }, { params: { lang: "en" } }];
+  return [{ params: { lang: undefined } }, { params: { lang: "en" } }];
 }
 
-const { lang } = Astro.params as { lang: Lang };
-const currentPath = `/${lang}/kontak/`;
+const lang: Lang = (Astro.params.lang as Lang | undefined) ?? "id";
+const currentPath = lp(lang, "/kontak/");
 
 const title =
   lang === "id"
@@ -168,25 +169,29 @@ const description =
             <p class="eyebrow">{lang === "id" ? "KONTAK LANGSUNG" : "DIRECT CHANNELS"}</p>
             <div class="flex flex-col gap-4">
               <div class="info-row">
-                <span class="info-lbl">WhatsApp Bisnis</span>
+                <span class="info-lbl">{lang === "id" ? "WhatsApp Bisnis" : "Business WhatsApp"}</span>
                 <a href={`https://wa.me/${site.phoneRaw}`} target="_blank" rel="noopener" class="info-val">
                   {site.phone}
                 </a>
               </div>
               <div class="info-row">
-                <span class="info-lbl">Email Resmi</span>
-                <a href={`mailto:${site.email}`} class="info-val">
-                  {site.email}
-                </a>
+                <span class="info-lbl">{lang === "id" ? "Email Resmi" : "Official Email"}</span>
+                <div class="flex flex-wrap gap-x-2 gap-y-1">
+                  <a href={`mailto:${site.emailAlt}`} class="info-val">{site.emailAlt}</a>
+                  <span style="color:var(--color-mute)">·</span>
+                  <a href={`mailto:${site.email}`} class="info-val">{site.email}</a>
+                </div>
               </div>
               <div class="info-row">
-                <span class="info-lbl">LinkedIn Resmi</span>
-                <a href={site.linkedin} target="_blank" rel="noopener" class="info-val">
-                  linkedin.com/in/arizkinewbie
-                </a>
+                <span class="info-lbl">{lang === "id" ? "Media Sosial (@arizkinewbie)" : "Social Media (@arizkinewbie)"}</span>
+                <div class="flex flex-wrap gap-x-3 gap-y-1">
+                  <a href={site.linkedin} target="_blank" rel="noopener" class="info-val">LinkedIn</a>
+                  <a href={site.instagram} target="_blank" rel="noopener" class="info-val">Instagram</a>
+                  <a href={site.github} target="_blank" rel="noopener" class="info-val">GitHub</a>
+                </div>
               </div>
               <div class="info-row">
-                <span class="info-lbl">Domisili Kantor</span>
+                <span class="info-lbl">{lang === "id" ? "Domisili Kantor" : "Office Location"}</span>
                 <span class="info-val-static">{site.address}</span>
               </div>
             </div>
@@ -204,7 +209,7 @@ const description =
                 : "Obtain the executive 100-word bio, high-resolution portrait headshots, and turnkey keynote session summaries."}
             </p>
             <div style="margin-top:6px">
-              <a class="pill" href={`https://wa.me/${site.phoneRaw}?text=${encodeURIComponent("Halo Arizki, saya panitia/media dan membutuhkan file Media Kit resmi Anda.")}`} target="_blank" rel="noopener">
+              <a class="pill" href={`https://wa.me/${site.phoneRaw}?text=${encodeURIComponent(lang === "id" ? "Halo Arizki, saya panitia/media dan membutuhkan file Media Kit resmi Anda." : "Hi Arizki, I am reaching out on behalf of an event/media team to request your official Media Kit.")}`} target="_blank" rel="noopener">
                 <span class="dot"><Icon name="arrow-right" /></span>
                 {lang === "id" ? "Minta Media Kit" : "Request Media Kit"}
               </a>
@@ -347,56 +352,3 @@ const description =
     color: var(--color-violet);
   }
 </style>
-
-<script>
-  let selectedNeed = "undangan pembicara / keynote speaker";
-  let selectedTime = "secepatnya / bulan ini";
-
-  const needPills = document.querySelectorAll<HTMLButtonElement>("#need-options .option-pill");
-  const timePills = document.querySelectorAll<HTMLButtonElement>("#time-options .option-pill");
-  const inpName = document.getElementById("inp-name") as HTMLInputElement | null;
-  const inpOrg = document.getElementById("inp-org") as HTMLInputElement | null;
-  const inpNote = document.getElementById("inp-note") as HTMLTextAreaElement | null;
-  const btnSend = document.getElementById("btn-send-wa") as HTMLAnchorElement | null;
-
-  function updateWaLink() {
-    const name = inpName?.value.trim() || "";
-    const org = inpOrg?.value.trim() || "";
-    const note = inpNote?.value.trim() || "";
-
-    let text = `Halo Arizki, saya ingin berdiskusi mengenai ${selectedNeed}.\n`;
-    text += `Target waktu: ${selectedTime}.\n`;
-    if (name) text += `Nama: ${name}\n`;
-    if (org) text += `Institusi/Perusahaan: ${org}\n`;
-    if (note) text += `Catatan/Topik: ${note}\n`;
-
-    const encoded = encodeURIComponent(text);
-    if (btnSend) {
-      btnSend.href = `https://wa.me/6282289486808?text=${encoded}`;
-    }
-  }
-
-  needPills.forEach((p) => {
-    p.addEventListener("click", () => {
-      needPills.forEach((x) => x.classList.remove("option-pill--active"));
-      p.classList.add("option-pill--active");
-      selectedNeed = p.getAttribute("data-val") ?? "";
-      updateWaLink();
-    });
-  });
-
-  timePills.forEach((p) => {
-    p.addEventListener("click", () => {
-      timePills.forEach((x) => x.classList.remove("option-pill--active"));
-      p.classList.add("option-pill--active");
-      selectedTime = p.getAttribute("data-val") ?? "";
-      updateWaLink();
-    });
-  });
-
-  inpName?.addEventListener("input", updateWaLink);
-  inpOrg?.addEventListener("input", updateWaLink);
-  inpNote?.addEventListener("input", updateWaLink);
-
-  updateWaLink();
-</script>

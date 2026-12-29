@@ -1,4 +1,5 @@
 ---
+import { lp } from "../../i18n/ui";
 /**
  * Halaman Karya & Portofolio Teknologi.
  * Deep dive Nbie Solutions, SymptoMed, dan standar rekayasa sistem.
@@ -11,11 +12,11 @@ import type { Lang } from "../../i18n/ui";
 import { waLink } from "../../data/site";
 
 export function getStaticPaths() {
-  return [{ params: { lang: "id" } }, { params: { lang: "en" } }];
+  return [{ params: { lang: undefined } }, { params: { lang: "en" } }];
 }
 
-const { lang } = Astro.params as { lang: Lang };
-const currentPath = `/${lang}/karya/`;
+const lang: Lang = (Astro.params.lang as Lang | undefined) ?? "id";
+const currentPath = lp(lang, "/karya/");
 
 const title =
   lang === "id"
@@ -109,12 +110,12 @@ const principles = [
             <div class="metric-box">
               <span class="metric-val">10+</span>
               <span class="metric-name">{lang === "id" ? "Sistem Informasi & Portofolio Aktif" : "Production Platforms & Portfolios"}</span>
-              <p style="font-size:13px;color:var(--color-mute);margin:0">Mencakup platform asosiasi hukum nasional, LMS, dan backend enterprise.</p>
+              <p style="font-size:13px;color:var(--color-mute);margin:0">{lang === "id" ? "Mencakup platform asosiasi hukum nasional, LMS, dan backend enterprise." : "Covering national legal association platforms, LMS, and enterprise backends."}</p>
             </div>
             <div class="metric-box">
               <span class="metric-val">99.9%</span>
               <span class="metric-name">{lang === "id" ? "Reliabilitas & Keamanan Sistem" : "System Reliability & Uptime"}</span>
-              <p style="font-size:13px;color:var(--color-mute);margin:0">Arsitektur mandiri berorientasi performa tinggi dan perlindungan data terisolasi.</p>
+              <p style="font-size:13px;color:var(--color-mute);margin:0">{lang === "id" ? "Arsitektur mandiri berorientasi performa tinggi dan perlindungan data terisolasi." : "Self-hosted architecture built for high performance and isolated data protection."}</p>
             </div>
           </div>
         </div>
@@ -133,8 +134,8 @@ const principles = [
             <h2 class="disp type-1" style="color:#ffffff">SymptoMed</h2>
             <p style="color:var(--color-fog);font-size:17px;line-height:1.6">
               {lang === "id"
-                ? "Startup health-tech yang memanfaatkan kecerdasan buatan untuk analisis dini gejala klinis dan integrasi rujukan fasilitas kesehatan di Indonesia. Dirancang untuk menjawab keterbatasan akses triase pra-klinis secara cepat, akurat, dan menjamin kerahasiaan data medis pengguna."
-                : "A health-tech startup utilizing artificial intelligence for preliminary clinical symptom triaging and healthcare referral routing across Indonesia. Engineered to democratise pre-clinical healthcare access while maintaining stringent medical data confidentiality."}
+                ? "Startup health-tech berbasis kecerdasan buatan yang berawal dari Best 68 Product-based Capstone Projects di Google Bangkit Academy 2023 dan dirintis sejak Maret 2024 sebagai CTO & Co-Founder. Kini tersedia di Google Play untuk analisis dini gejala klinis dan rujukan fasilitas kesehatan."
+                : "An AI-powered health-tech startup born from the Best 68 Product-based Capstone Projects at Google Bangkit Academy 2023 and built as CTO & Co-Founder since March 2024. Now available on Google Play for preliminary symptom analysis and health facility referrals."}
             </p>
             <div class="venture-features venture-features--dark">
               <div class="feat-item">
@@ -162,12 +163,12 @@ const principles = [
             <div class="metric-box metric-box--dark">
               <span class="metric-val" style="color:var(--color-lilac)">Android</span>
               <span class="metric-name" style="color:#ffffff">{lang === "id" ? "Aksesibilitas Seluler Luas" : "Broad Mobile Accessibility"}</span>
-              <p style="font-size:13px;color:var(--color-fog);margin:0">Menjangkau pengguna ponsel pintar di seluruh penjuru Indonesia tanpa hambatan.</p>
+              <p style="font-size:13px;color:var(--color-fog);margin:0">{lang === "id" ? "Menjangkau pengguna ponsel pintar di seluruh penjuru Indonesia tanpa hambatan." : "Reaching smartphone users across Indonesia seamlessly."}</p>
             </div>
             <div class="metric-box metric-box--dark">
               <span class="metric-val" style="color:var(--color-lilac)">Triase AI</span>
               <span class="metric-name" style="color:#ffffff">{lang === "id" ? "Rujukan Cepat Fasilitas Medis" : "Rapid Clinical Routing"}</span>
-              <p style="font-size:13px;color:var(--color-fog);margin:0">Membantu masyarakat mengenali tingkat urgensi gejala sebelum datang ke fasilitas kesehatan.</p>
+              <p style="font-size:13px;color:var(--color-fog);margin:0">{lang === "id" ? "Membantu masyarakat mengenali tingkat urgensi gejala sebelum datang ke fasilitas kesehatan." : "Helping people assess symptom urgency before visiting a healthcare facility."}</p>
             </div>
           </div>
         </div>

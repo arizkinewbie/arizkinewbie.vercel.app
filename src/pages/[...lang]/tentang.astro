@@ -1,0 +1,385 @@
+---
+import { lp } from "../../i18n/ui";
+/**
+ * Halaman Tentang & Biografi Mendalam.
+ * Dari Muratara ke Panggung Kebijakan Nasional: Akar, Kepemimpinan, dan Nilai.
+ */
+import Base from "../../layouts/Base.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import Footer from "../../components/Footer.astro";
+import Icon from "../../components/Icon.astro";
+import type { Lang } from "../../i18n/ui";
+
+export function getStaticPaths() {
+  return [{ params: { lang: undefined } }, { params: { lang: "en" } }];
+}
+
+const lang: Lang = (Astro.params.lang as Lang | undefined) ?? "id";
+const currentPath = lp(lang, "/tentang/");
+
+const title =
+  lang === "id"
+    ? "Tentang Arizki Putra Rahman | Profil & Biografi"
+    : "About Arizki Putra Rahman | Profile & Journey";
+const description =
+  lang === "id"
+    ? "Biografi Arizki Putra Rahman: dari Desa Remban (Muratara), Ketua BEM Esa Unggul, Best Talent Telkomsel, hingga Founder Nbie & pegiat tata kelola AI."
+    : "Biography of Arizki Putra Rahman: from Remban Village (Muratara), student union president, and Telkomsel Best Talent to tech founder and AI advocate.";
+
+const chapters = [
+  {
+    num: "01",
+    tag: { id: "Akar & Kepemimpinan Sejak Dini", en: "Roots & Early Leadership" },
+    title: { id: "Ditempa dari Desa Remban, Musi Rawas Utara", en: "Forged in Remban Village, Musi Rawas Utara" },
+    text: {
+      id: "Lahir di Desa Remban, Kecamatan Rawas Ulu, Kabupaten Musi Rawas Utara (Muratara), Sumatera Selatan, pada 18 September 2002 — anak pertama dari pasangan Aminurrahman, mantan Ketua PWI Muratara, dan Lina. Filosofi kampungnya, \"Galo-galo proses haros dicubo\" (berproses harus dicoba), mengiringinya sejak dini. Jiwa organisasinya ditempa lewat Pramuka sejak SD (lomba, perkemahan, Pinrung SD, Pratama SMP, hingga Pratama Sumatera Selatan di Jambore Nasional X 2016 dan Pradana saat SMA), OSIS, Paskibra di desa, serta kompetisi nasional (OSN, O2SN, FLS2N, debat nasional). Di SMA Negeri Surulangun (2019), ia memimpin advokasi ratusan siswa menuntut transparansi hak siswa di Jalinsum (diliput Tribun Palembang), serta bersama IRMMR dan Karang Taruna menginisiasi seminar kepemudaan 'Pemuda Kunci Pembangunan Desa' (diliput CogaNews).",
+      en: "Born in Remban Village, Rawas Ulu, Musi Rawas Utara (Muratara), South Sumatra, on 18 September 2002 — the eldest child of Aminurrahman, former Chairperson of PWI Muratara, and Lina. His hometown philosophy, \"Galo-galo proses haros dicubo\" (every process is worth trying), guided him early on. His leadership was forged through Scouting since elementary school (Pinrung, Pratama, South Sumatra Pratama at the 10th National Jamboree 2016, and Pradana in high school), OSIS, village Paskibra, and national competitions (OSN, O2SN, FLS2N, national debate). At SMAN Surulangun (2019), he led hundreds of students advocating for student rights and transparency along Jalinsum (covered by Tribun Palembang), and partnered with IRMMR and Karang Taruna to convene the 'Youth as the Key to Village Development' summit (covered by CogaNews).",
+    },
+    mediaRef: "Jambore Nasional X · Tribun Palembang · CogaNews",
+  },
+  {
+    num: "02",
+    tag: { id: "Kepemimpinan Kampus & Kolaborasi Kreatif", en: "Student Presidency & Creative Alliances" },
+    title: { id: "Teknik Informatika Esa Unggul, PMM DN & Ketua BEM KHI", en: "Informatics at Esa Unggul, PMM DN & BEM KHI Presidency" },
+    text: {
+      id: "Merantau ke Jawa, ia mengambil S1 Teknik Informatika di Universitas Esa Unggul, Kampus Harapan Indah, Bekasi (angkatan 2020, IPK 4,00), termasuk program pertukaran mahasiswa PMM DN di Universitas Negeri Padang, serta meraih Beasiswa \"Disposisi Rektor\" UEU (2021), The Best Participant LTP 2021 & LKMU XVIII, dan Brand Ambassador Indonesian Youth and Culture (2022). Jejak organisasinya menanjak: Sekretaris Jenderal LDK IKMI KHI (2021), Menteri Kominfo BEM KHI UEU (2021), terpilih sebagai Ketua BEM KHI Universitas Esa Unggul 2021/2022 melalui Pemira April–Mei 2022 (diliput Disway Network / Palpres), lalu menjabat Ketua BEM Wilayah BKS UEU 2022. Bersama BEM FDIK, ia menginisiasi kolaborasi akbar ARTRAKTIF yang diliput Tempo.co.",
+      en: "Moving to Java, he pursued a Bachelor's in Informatics Engineering at Universitas Esa Unggul, Harapan Indah Campus, Bekasi (Class of 2020, GPA 4.00), including the PMM DN student exchange at Universitas Negeri Padang, earning the Rector's Disposition Scholarship (2021), Best Participant at LTP 2021 & LKMU XVIII, and Brand Ambassador for Indonesian Youth and Culture (2022). His campus leadership rose from Secretary General of LDK IKMI KHI (2021) and Minister of Communication & Information at BEM KHI UEU (2021) to elected Chairperson of BEM KHI Universitas Esa Unggul 2021/2022 (covered by Disway Network) and Chairperson of BEM Wilayah BKS UEU 2022, initiating the ARTRAKTIF collaboration featured by Tempo.co.",
+    },
+    mediaRef: "Tempo.co · Disway Network",
+  },
+  {
+    num: "03",
+    tag: { id: "Robotika & Rekayasa Teknologi Terapan", en: "Robotics & Applied Engineering" },
+    title: { id: "Robot Otonom 'Esgul Fire' di KRI 2021 & Riset PKM", en: "Autonomous Robot 'Esgul Fire' at KRI 2021 & PKM Research" },
+    text: {
+      id: "Kredibilitas teknologinya dibangun dari riset rekayasa di laboratorium. Bersama Tim Robotik Universitas Esa Unggul, ia merakit robot otonom pemadam kebakaran berkaki \"Esgul Fire\" yang berlaga di Kontes Robot Indonesia (KRI 2021) dan mencuri perhatian media nasional (diliput Tribunnews.com, Investor Daily / Investor.id, dan Rakyat Merdeka). Ia juga aktif dalam Program Kreativitas Mahasiswa (PKM) Kemendikbudristek di bidang riset teknologi terapan.",
+      en: "His technical credibility was forged in engineering laboratories. Alongside the Universitas Esa Unggul Robotics Team, he built the autonomous legged firefighting robot \"Esgul Fire\" for Kontes Robot Indonesia (KRI 2021), drawing national media acclaim (covered by Tribunnews.com, Investor Daily, and Rakyat Merdeka). He also conducted applied technology research under the Ministry of Education's PKM programme.",
+    },
+    mediaRef: "Tribunnews · Investor Daily · Rakyat Merdeka",
+  },
+  {
+    num: "04",
+    tag: { id: "Pengakuan Talenta Digital Nasional", en: "National Tech Talent Honors" },
+    title: { id: "Google Bangkit Distinction (500/4.000) & Best Talent Telkomsel", en: "Google Bangkit Distinction & Telkomsel Best Talent" },
+    text: {
+      id: "Pada 2023 ia lulus dari Google Bangkit Academy dengan predikat Distinction — hanya 500 dari 4.000 lulusan — menjabat Bangkit Ambassador, dan membawa proyek capstone-nya masuk Best 68 Product-based Capstone Projects yang menjadi fondasi bagi SymptoMed. Di tahun yang sama, ia meraih Top Best Talents IndonesiaNEXT Season 7 dari Telkomsel (2023) di antara puluhan ribu pendaftar nasional (diliput Jalur Informasi).",
+      en: "In 2023 he graduated from Google Bangkit Academy with Distinction — top 500 out of 4,000 graduates — served as Bangkit Ambassador, and led his capstone project into the Best 68 Product-based Capstone Projects, laying the foundation for SymptoMed. That same year, he was named among Top Best Talents at Telkomsel's IndonesiaNEXT Season 7 (2023) out of tens of thousands of applicants nationwide (covered by Jalur Informasi).",
+    },
+    mediaRef: "Google Bangkit · Telkomsel · Jalur Informasi",
+  },
+  {
+    num: "05",
+    tag: { id: "Kemendagri, Wirausaha, Advokasi & Regulasi AI", en: "GovTech, Ventures, Advocacy & AI Governance" },
+    title: { id: "Tenaga Ahli Kemendagri, Nbie Solutions, SymptoMed & National Law Forum", en: "Ministry Expert, Nbie Solutions, SymptoMed & National Law Forum" },
+    text: {
+      id: "Sejak Maret 2024 ia merintis SymptoMed sebagai CTO & Co-Founder (kini tersedia di Google Play), dan dipercaya sebagai Tenaga Ahli Tata Kelola TI di Kementerian Dalam Negeri RI (2024–2025) sebelum fokus penuh memimpin Nbie Solutions — perusahaan software engineering & AI untuk enterprise dan institusi (software enterprise, AI agent, policy brief, dan amplifikasi talenta digital). Di panggung kebijakan, ia menjadi narasumber National Law Forum 2026 (DPN PERMAHI, Jakarta) bersama Wamen Komdigi Nezar Patria membahas tata kelola AI, kedaulatan digital, dan UU PDP — dengan kutipan khasnya: \"Kode komputasi tanpa payung hukum adalah kekacauan, sedangkan hukum tanpa pemahaman teknis adalah usang.\" Ia tetap turun ke lapangan: mengoordinasi advokasi akses publik GAASS di Muratara (2025, diliput Disway Network & Harian Negeri), memberdayakan pemuda desa lewat IRMMR, menjabat COO Youth on Policy (sejak Juli 2025), Vice Chairman Research & Public Policy di Nextagepower, Founder Newbie Coding, serta Juru Bicara Anon Cyber Team.",
+      en: "Since March 2024 he has been building SymptoMed as CTO & Co-Founder (now available on Google Play), and served as an IT Governance Expert at Indonesia's Ministry of Home Affairs (2024–2025) before focusing full-time on leading Nbie Solutions — an enterprise software engineering & AI company delivering enterprise software, AI agents, policy briefs, and digital talent amplification. On the policy stage, he spoke at the National Law Forum 2026 (DPN PERMAHI, Jakarta) alongside Deputy Minister Nezar Patria on AI governance, digital sovereignty, and the PDP Law — famously stating: \"Computational code without legal guardrails is chaos, while law without technical understanding is obsolete.\" He remains active on the ground: coordinating GAASS public-access advocacy in Muratara (2025, covered by Disway Network & Harian Negeri), empowering rural youth via IRMMR, serving as COO of Youth on Policy (since July 2025), Vice Chairman of Research & Public Policy at Nextagepower, Founder of Newbie Coding, and Spokesperson of Anon Cyber Team.",
+    },
+    mediaRef: "National Law Forum · Disway · Harian Negeri",
+  },
+];
+
+const achievements = [
+  {
+    title: { id: "Top Best Talents — IndonesiaNEXT Season 7", en: "Top Best Talents — IndonesiaNEXT Season 7" },
+    meta: "Telkomsel · 2023",
+  },
+  {
+    title: { id: "Google Bangkit Academy — Distinction Graduate (500 dari 4.000)", en: "Google Bangkit Academy — Distinction Graduate (500 of 4,000)" },
+    meta: "Bangkit Ambassador · Best 68 Product-based Capstone Projects · 2023",
+  },
+  {
+    title: { id: "Kontes Robot Indonesia (KRI) — Tim Robotik \"Esgul Fire\"", en: "Kontes Robot Indonesia (KRI) — \"Esgul Fire\" Robotics Team" },
+    meta: "Universitas Esa Unggul · 2021",
+  },
+  {
+    title: { id: "Ketua BEM KHI UEU 2021/2022 & Ketua BEM Wilayah BKS UEU 2022", en: "Chairperson BEM KHI UEU 2021/2022 & BEM Wilayah BKS UEU 2022" },
+    meta: { id: "Terpilih melalui Pemira April–Mei 2022", en: "Elected via Student Election, April–May 2022" },
+  },
+  {
+    title: { id: "Beasiswa \"Disposisi Rektor\" UEU · Best Participant LTP & LKMU XVIII", en: "Rector's Disposition Scholarship UEU · Best Participant LTP & LKMU XVIII" },
+    meta: "Universitas Esa Unggul · 2021",
+  },
+  {
+    title: { id: "Brand Ambassador — Indonesian Youth and Culture", en: "Brand Ambassador — Indonesian Youth and Culture" },
+    meta: "2022 · Pratama Sumatera Selatan Jambore Nasional X (2016)",
+  },
+];
+
+const currentRoles = [
+  { role: "Founder & CEO", org: "Nbie Solutions", desc: { id: "Software engineering & AI untuk perusahaan dan institusi.", en: "Enterprise software engineering & AI solutions." } },
+  { role: "CTO & Co-Founder", org: "SymptoMed", desc: { id: "Health-tech berbasis AI (tersedia di Google Play).", en: "AI-powered health-tech (available on Google Play)." } },
+  { role: "Founder", org: "Newbie Coding", desc: { id: "Komunitas & media IT di bawah naungan Nbie Solutions.", en: "IT community & media under Nbie Solutions." } },
+  { role: "COO", org: "Youth on Policy", desc: { id: "Menjabat sejak Juli 2025.", en: "Serving since July 2025." } },
+  { role: "Vice Chairman, Research & Public Policy", org: "Nextagepower", desc: { id: "Memimpin riset & kajian kebijakan publik.", en: "Leading research & public policy initiatives." } },
+  { role: { id: "Juru Bicara", en: "Spokesperson" }, org: "Anon Cyber Team", desc: { id: "Komunitas keamanan siber.", en: "Cybersecurity community spokesperson." } },
+];
+
+const values = [
+  {
+    label: { id: "Substansi di Atas Seremonial", en: "Substance Over Ceremony" },
+    desc: {
+      id: "Kebijakan dan kode program dinilai dari dampaknya pada kehidupan orang banyak, bukan sekadar jargon panggung.",
+      en: "Policy and code are judged by their real impact on people's livelihoods, not superficial conference catchphrases.",
+    },
+  },
+  {
+    label: { id: "Regulasi yang Membumi", en: "Pragmatic Regulation" },
+    desc: {
+      id: "Aturan hukum teknologi harus bisa dipatuhi oleh pelaku usaha kecil dan talenta lokal, bukan hanya menguntungkan korporasi raksasa.",
+      en: "Tech regulations must be executable by domestic startups and regional operators, not solely designed for global monopolies.",
+    },
+  },
+  {
+    label: { id: "Kemandirian Ekosistem Digital", en: "Digital Self-Reliance" },
+    desc: {
+      id: "Indonesia harus menjadi produsen dan pemilik kedaulatan teknologi, bukan sekadar pasar konsumtif bagi platform luar negeri.",
+      en: "Indonesia must cultivate indigenous sovereign compute and model capacity, rather than remaining a passive consumer market.",
+    },
+  },
+];
+---
+
+<Base lang={lang} title={title} description={description} path={currentPath}>
+  <main id="isi">
+    <PageHeader
+      lang={lang}
+      currentPath={currentPath}
+      kicker={lang === "id" ? "BIOGRAFI & PERJALANAN" : "BIOGRAPHY & JOURNEY"}
+      title={lang === "id" ? "Dari Muratara ke Panggung Kebijakan." : "From Muratara to the Policy Table."}
+      subtitle={lang === "id"
+        ? "Founder & CEO Nbie Solutions sekaligus CTO & Co-Founder SymptoMed (Google Play). Lulusan Google Bangkit Academy 2023 (Distinction, 500 dari 4.000), Top Best Talents IndonesiaNEXT Season 7 (Telkomsel), eks Tenaga Ahli Tata Kelola TI Kemendagri RI (2024–2025), hingga narasumber National Law Forum 2026 bersama Wamen Komdigi."
+        : "Founder & CEO of Nbie Solutions and CTO & Co-Founder of SymptoMed (Google Play). Google Bangkit Academy 2023 Distinction Graduate (500 of 4,000), Telkomsel IndonesiaNEXT Season 7 Top Best Talent, former IT Governance Expert at the Ministry of Home Affairs (2024–2025), and National Law Forum 2026 speaker alongside the Deputy Minister of Komdigi."}
+      ctaText={lang === "id" ? "Hubungi Saya" : "Get in Touch"}
+      ctaHref={lp(lang, "/kontak/")}
+    />
+
+    <!-- Quick Stats Profile Grid -->
+    <section class="pad py-section" style="background:var(--color-mist)">
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="card stat-card">
+          <span class="stat-kicker">{lang === "id" ? "Asal Daerah" : "Origin"}</span>
+          <h3 class="disp" style="font-size:24px">Muratara</h3>
+          <p style="font-size:14px;color:var(--color-mute);margin:0">
+            {lang === "id" ? "Desa Remban, Rawas Ulu, Sumatera Selatan (18 Sep 2002)." : "Remban Village, Rawas Ulu, South Sumatra (18 Sep 2002)."}
+          </p>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-kicker">{lang === "id" ? "Akademik & BEM" : "Academics & Leadership"}</span>
+          <h3 class="disp" style="font-size:24px">IPK 4,00 · BEM</h3>
+          <p style="font-size:14px;color:var(--color-mute);margin:0">
+            {lang === "id" ? "S1 TI Esa Unggul, PMM DN UNP & Ketua BEM KHI 2021/2022." : "Informatics Esa Unggul, PMM DN UNP & BEM KHI President 2021/2022."}
+          </p>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-kicker">{lang === "id" ? "Prestasi Nasional" : "National Honors"}</span>
+          <h3 class="disp" style="font-size:24px">Bangkit · Telkomsel</h3>
+          <p style="font-size:14px;color:var(--color-mute);margin:0">
+            {lang === "id" ? "Bangkit Distinction (500/4.000) & Top Best Talent IndonesiaNEXT S7." : "Bangkit Distinction (500/4,000) & Top Best Talent IndonesiaNEXT S7."}
+          </p>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-kicker">{lang === "id" ? "Peran Utama" : "Core Ventures"}</span>
+          <h3 class="disp" style="font-size:24px">CEO &amp; CTO</h3>
+          <p style="font-size:14px;color:var(--color-mute);margin:0">
+            {lang === "id" ? "Nbie Solutions, SymptoMed & eks Tenaga Ahli Kemendagri RI." : "Nbie Solutions, SymptoMed & former Ministry of Home Affairs Expert."}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Narrative Chapters -->
+    <section class="pad py-section" style="background:var(--color-haze)">
+      <div class="flex flex-col gap-10 max-w-4xl mx-auto">
+        <div class="flex flex-col gap-3">
+          <p class="kicker">{lang === "id" ? "REKAM JEJAK & EPISODE KEHIDUPAN" : "CHAPTERS OF LEADERSHIP"}</p>
+          <h2 class="disp type-1">{lang === "id" ? "Babak Perjalanan" : "The Journey Unfolded"}</h2>
+        </div>
+
+        <div class="flex flex-col gap-8">
+          {chapters.map((ch) => (
+            <article class="chapter-card">
+              <div class="chapter-num">{ch.num}</div>
+              <div class="flex flex-col gap-3" style="flex:1">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                  <span class="chapter-tag">{ch.tag[lang]}</span>
+                  {ch.mediaRef && (
+                    <span class="chapter-media-badge">📰 {ch.mediaRef}</span>
+                  )}
+                </div>
+                <h3 class="disp" style="font-size:24px">{ch.title[lang]}</h3>
+                <p style="font-size:16px;line-height:1.65;color:var(--color-mute);margin:0">{ch.text[lang]}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Current Roles & Achievements -->
+    <section class="pad py-section" style="background:var(--color-mist)">
+      <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-6 flex flex-col gap-5">
+          <p class="stat-kicker" style="font-size:12px">{lang === "id" ? "PERAN SAAT INI" : "CURRENT ROLES"}</p>
+          <h2 class="disp type-2">{lang === "id" ? "Mandat & Kepemimpinan Aktif" : "Active Leadership & Mandates"}</h2>
+          <div class="grid gap-3 sm:grid-cols-2">
+            {currentRoles.map((r) => (
+              <div class="card" style="padding:18px;gap:4px">
+                <span class="stat-kicker">{typeof r.role === "string" ? r.role : r.role[lang]}</span>
+                <h3 class="disp" style="font-size:18px;margin:0">{r.org}</h3>
+                <p style="font-size:13px;color:var(--color-mute);margin:0;line-height:1.5">{r.desc[lang]}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 flex flex-col gap-5">
+          <p class="stat-kicker" style="font-size:12px">{lang === "id" ? "PENCAPAIAN & REKOGNISI" : "ACHIEVEMENTS & RECOGNITION"}</p>
+          <h2 class="disp type-2">{lang === "id" ? "Rekam Jejak Terverifikasi" : "Verified Track Record"}</h2>
+          <div class="flex flex-col gap-3">
+            {achievements.map((a) => (
+              <div class="card" style="padding:16px 20px;gap:4px">
+                <h3 style="font-size:15px;font-weight:700;margin:0">{a.title[lang]}</h3>
+                <p style="font-size:13px;color:var(--color-mute);margin:0">{typeof a.meta === "string" ? a.meta : a.meta[lang]}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <blockquote class="bio-quote">
+        “Mulai aja dulu. Semua butuh proses.”
+      </blockquote>
+    </section>
+
+    <!-- Core Values -->
+    <section class="pad py-section" style="background:var(--color-night);color:#fff">
+      <div class="flex flex-col gap-8">
+        <div class="flex flex-col gap-3 max-w-prose">
+          <p class="eyebrow">{lang === "id" ? "PRINSIP & INTEGRITAS" : "CORE PRINCIPLES"}</p>
+          <h2 class="disp type-2">{lang === "id" ? "Nilai yang Saya Pegang Teguh" : "The Principles That Guide Me"}</h2>
+          <p style="color:var(--color-fog);font-size:16px">
+            {lang === "id"
+              ? "Prinsip kerja yang memandu setiap baris kode yang dirancang, setiap masukan pasal yang ditulis, dan setiap diskusi publik yang dihadiri."
+              : "Guiding tenets that govern every line of code deployed, every policy submission authored, and every public debate entered."}
+          </p>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-3">
+          {values.map((v) => (
+            <div class="val-card">
+              <h3 class="disp" style="font-size:20px;color:var(--color-lilac)">{v.label[lang]}</h3>
+              <p style="font-size:15px;color:var(--color-fog);line-height:1.6;margin:0">{v.desc[lang]}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer CTA -->
+    <section class="pad py-section" style="background:var(--color-mist)">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div>
+          <h2 class="disp type-2">{lang === "id" ? "Mari Terhubung Lebih Dekat" : "Let's Connect Further"}</h2>
+          <p style="color:var(--color-mute);font-size:16px;margin-top:4px">
+            {lang === "id" ? "Buka pintu untuk kolaborasi kebijakan, riset teknologi, atau sesi panggung." : "Open for policy dialogue, technology research, or speaking engagements."}
+          </p>
+        </div>
+        <div class="flex gap-4">
+          <a class="pill pill--dark" href={lp(lang, "/kontak/")}>
+            <span class="dot"><Icon name="arrow-right" /></span>
+            {lang === "id" ? "Halaman Kontak →" : "Contact Page →"}
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer lang={lang} />
+</Base>
+
+<style>
+  .stat-card {
+    padding: 24px;
+    gap: 8px;
+  }
+  .stat-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-violet);
+  }
+  .chapter-card {
+    background: #ffffff;
+    border: 1px solid rgba(8, 17, 31, 0.1);
+    border-radius: 20px;
+    padding: clamp(24px, 4vw, 38px);
+    display: flex;
+    gap: 24px;
+    box-shadow: 0 8px 24px -10px rgba(11, 21, 38, 0.06);
+    transition: transform 0.3s ease;
+  }
+  .chapter-card:hover {
+    transform: translateY(-3px);
+  }
+  .chapter-num {
+    font-size: 38px;
+    font-weight: 900;
+    color: var(--color-violet);
+    opacity: 0.35;
+    font-family: Archivo, sans-serif;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .chapter-tag {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-violet);
+  }
+  .chapter-media-badge {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--color-sky);
+    background: rgba(30, 58, 95, 0.08);
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+  .val-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 18px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-lilac);
+  }
+  .bio-quote {
+    margin: 40px auto 0;
+    max-width: 680px;
+    text-align: center;
+    font-family: Archivo, sans-serif;
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 700;
+    color: var(--color-violet);
+    padding: 20px 24px;
+    border-left: 4px solid var(--color-violet);
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 12px;
+  }
+  @media (max-width: 640px) {
+    .chapter-card {
+      flex-direction: column;
+      gap: 12px;
+    }
+  }
+</style>

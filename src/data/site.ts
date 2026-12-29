@@ -7,6 +7,7 @@ export const site = {
   domain: new URL(SITE_URL).hostname,
   url: SITE_URL,
   email: "arizki@nbies.id",
+  emailAlt: "arizkiputrar@gmail.com",
   phone: "+62 822-8948-6808",
   phoneRaw: "6282289486808",
   address: "Jl. F No.16 7, RT.7/RW.8, Kb. Baru, Kec. Tebet, Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12830",

@@ -1,0 +1,238 @@
+---
+import { lp } from "../../i18n/ui";
+/**
+ * Halaman Berita & Liputan Media.
+ * Arsip peliputan pers nasional dan daerah yang terverifikasi, dengan filter tahun.
+ */
+import Base from "../../layouts/Base.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import Footer from "../../components/Footer.astro";
+import Icon from "../../components/Icon.astro";
+import type { Lang } from "../../i18n/ui";
+import { pressReleases } from "../../data/content";
+import { waLink } from "../../data/site";
+
+export function getStaticPaths() {
+  return [{ params: { lang: undefined } }, { params: { lang: "en" } }];
+}
+
+const lang: Lang = (Astro.params.lang as Lang | undefined) ?? "id";
+const currentPath = lp(lang, "/berita/");
+
+const sortedPress = [...pressReleases].sort((a, b) => Number(b.year) - Number(a.year));
+const years = [...new Set(sortedPress.map((p) => p.year))].sort((a, b) => Number(b) - Number(a));
+
+const title =
+  lang === "id"
+    ? "Berita & Liputan Media | Arizki Putra Rahman"
+    : "News & Press Coverage | Arizki Putra Rahman";
+const description =
+  lang === "id"
+    ? "Arsip berita dan liputan media nasional maupun daerah tentang Arizki Putra Rahman: tata kelola AI, robotika KRI 2021, kepemimpinan BEM, hingga advokasi publik."
+    : "Verified national and regional press archive covering Arizki Putra Rahman: AI governance, KRI 2021 robotics, student leadership, and public advocacy.";
+---
+
+<Base lang={lang} title={title} description={description} path={currentPath}>
+  <main id="isi">
+    <PageHeader
+      lang={lang}
+      currentPath={currentPath}
+      kicker={lang === "id" ? "ARSIP BERITA & PERS TERVERIFIKASI" : "VERIFIED NEWS & PRESS ARCHIVE"}
+      title={lang === "id" ? "Jejak Rekam di Media Nasional & Daerah." : "Coverage Across National & Regional Press."}
+      subtitle={lang === "id"
+        ? `Dokumentasi ${sortedPress.length} peliputan media dari tahun 2019 hingga 2026: mulai dari advokasi siswa di Muratara, robot otonom KRI, kepemimpinan kampus, prestasi Telkomsel, hingga panggung regulasi AI.`
+        : `Archive of ${sortedPress.length} verified press coverages from 2019 to 2026: spanning student advocacy, KRI autonomous robotics, campus leadership, Telkomsel honours, and national AI policy forums.`}
+      ctaText={lang === "id" ? "Minta Media Kit" : "Request Media Kit"}
+      ctaHref={waLink("speak", lang)}
+    />
+
+    <section class="pad py-section" style="background:var(--color-mist)">
+      <div class="flex flex-col gap-8">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="news-filters" role="group" aria-label={lang === "id" ? "Filter tahun berita" : "Filter news by year"}>
+            <button type="button" class="filter-pill filter-pill--active" data-year="all">
+              {lang === "id" ? `Semua (${sortedPress.length})` : `All (${sortedPress.length})`}
+            </button>
+            {years.map((yr) => (
+              <button type="button" class="filter-pill" data-year={yr}>
+                {yr}
+              </button>
+            ))}
+          </div>
+          <span id="news-count" class="news-count">
+            {lang === "id" ? `Menampilkan ${sortedPress.length} berita` : `Showing ${sortedPress.length} articles`}
+          </span>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" id="news-grid">
+          {sortedPress.map((p) => (
+            <a class="card press-card" href={p.url} target="_blank" rel="noopener" data-year={p.year}>
+              {p.image && (
+                <div class="press-thumb">
+                  <img
+                    src={p.image}
+                    alt={p.title[lang]}
+                    loading="lazy"
+                    decoding="async"
+                    referrerpolicy="no-referrer"
+                  />
+                </div>
+              )}
+              <div class="flex items-center justify-between">
+                <span class="press-badge">{p.badge}</span>
+                <span class="press-year">{p.year}</span>
+              </div>
+              <span class="press-publisher">{p.publisher}</span>
+              <h2 class="disp press-headline">{p.title[lang]}</h2>
+              <div class="press-footer">
+                <span class="press-tag">{p.tag[lang]}</span>
+                <span class="press-cta">{lang === "id" ? "Baca Berita ↗" : "Read Article ↗"}</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Press & Media Kit CTA -->
+    <section class="pad py-section" style="background:var(--color-night);color:#fff">
+      <div class="media-kit-box">
+        <div class="flex flex-col gap-4 max-w-prose">
+          <h2 class="disp type-2">{lang === "id" ? "Kontak Pers & Media Kit" : "Press Inquiries & Media Kit"}</h2>
+          <p style="color:var(--color-fog);font-size:16px;line-height:1.6">
+            {lang === "id"
+              ? "Untuk jurnalis, redaksi media, dan panitia acara: tersedia bio resmi 100 kata, foto portrait resolusi tinggi, dan materi paparan siap kutip."
+              : "For journalists, editorial desks, and event organisers: request the official 100-word bio, high-resolution portraits, and quotable briefs."}
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-4 items-center">
+          <a class="pill" href={waLink("speak", lang)}>
+            <span class="dot"><Icon name="arrow-right" /></span>
+            {lang === "id" ? "Hubungi via WhatsApp" : "Contact via WhatsApp"}
+          </a>
+          <a class="pill pill--ghost" href={lp(lang, "/panggung/")}>
+            {lang === "id" ? "Lihat Jadwal Panggung →" : "View Speaking Forums →"}
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer lang={lang} />
+</Base>
+
+<style>
+  .news-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .filter-pill {
+    background: #ffffff;
+    border: 1px solid rgba(8, 17, 31, 0.12);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .filter-pill:hover {
+    border-color: var(--color-violet);
+    color: var(--color-violet);
+  }
+  .filter-pill--active {
+    background: var(--color-night);
+    border-color: var(--color-night);
+    color: #ffffff !important;
+  }
+  .news-count {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-mute);
+  }
+  .press-card {
+    text-decoration: none;
+    color: inherit;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .press-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px -10px rgba(11, 21, 38, 0.12);
+  }
+  .press-thumb {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 12px;
+    margin-bottom: 4px;
+    background: rgba(8, 17, 31, 0.04);
+  }
+  .press-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+  .press-card:hover .press-thumb img {
+    transform: scale(1.03);
+  }
+  .press-badge {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-violet);
+    background: rgba(150, 96, 13, 0.1);
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+  .press-year {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-mute);
+  }
+  .press-publisher {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-sky);
+  }
+  .press-headline {
+    font-size: 16px;
+    line-height: 1.35;
+    color: var(--color-ink);
+    margin: 0;
+  }
+  .press-footer {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 8px;
+    border-top: 1px solid rgba(8, 17, 31, 0.06);
+  }
+  .press-tag {
+    font-size: 12px;
+    color: var(--color-mute);
+  }
+  .press-cta {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-violet);
+  }
+  .media-kit-box {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: clamp(28px, 4vw, 48px);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 24px;
+  }
+</style>
